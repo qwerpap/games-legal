@@ -17,19 +17,18 @@ footer{margin-top:3em;color:#6b7080;font-size:.82rem}
 </style></head>
 <body><div class="wrap">
 <h1>Velvi</h1>
-<div class="meta">Privacy Policy · Last updated October 11, 2026</div>
-<div class="card"><strong>Short version:</strong> Velvi has no accounts and no
-advertising tracking. Your photos and edits stay on your device. Face features are
-detected on your iPhone only, used in memory to apply the retouch you chose, and never
-stored or sent anywhere. The only time a photo leaves your device is when you start an
-AI effect: that single photo is sent to a processing service, used to produce the
-result, and deleted right after.</div>
+<div class="meta">Privacy Policy · December 31, 2026</div>
+<div class="card"><strong>In brief</strong> You can edit locally without an account.
+Velvi detects facial landmarks on your device. Cloud photo edits and assistant messages
+require separate permissions. You can turn either off in Profile. We use Adapty for
+subscriptions and onboarding as described in section 7.</div>
 
 <h2>1. Information we collect</h2>
 <p>We do not ask for your name, email, phone number, location or contacts. There is
-no sign-in and no profile. What the app touches is described section by section below:
+no sign-in. Adapty associates subscription and onboarding events with a pseudonymous profile. What the app touches is described section by section below:
 your photos (2), face data (3), AI effects (4), the AI assistant (5), the camera (6)
 and subscriptions (7).</p>
+<p>When you use a cloud feature, our service runs on Cloudflare Workers. Cloudflare processes connection data such as your IP address to deliver requests and limit abuse. We do not maintain a library of your photos or a chat history on our server. Operational logs may include the route, provider, model, response status and processing time.</p>
 
 <h2>2. Your photos</h2>
 <p>Photos you open are copied into the app's own storage so your work survives changes in
@@ -65,23 +64,26 @@ exception concerning your photo (not face data) is an AI effect you start yourse
 see section 4.</p>
 
 <h2>4. AI effects</h2>
-<p>Effects marked as AI are not computed on your phone. When you start one, the selected
-photo — which may show a face — is uploaded over an encrypted (HTTPS) connection to our
-processing server and passed to our image-processing provider,
-<a href="https://fal.ai/privacy">fal.ai</a> (Features and Labels, Inc.), which transforms
-it and returns the result to your device. No face data, measurements or identifiers are
-derived from it or sent with it.</p>
-<p>The photo is used for that one request only. Our server does not store it. We
-instruct the provider not to keep the request in its history and to delete the
-resulting file automatically within 5 minutes; the provider does not use customer data
-to train its models. The photo is never sold or used for any other purpose. If you
-never start an AI effect, no photo ever leaves your device.</p>
+<p>When you allow cloud photo editing and choose an AI effect, Velvi sends a resized
+JPEG of the photo being edited, its dimensions, your effect or editing instructions
+and a scene or portrait indicator to our processing service over HTTPS. The photo
+may show a face. Velvi does not send the on-device facial landmarks with it.</p>
+<p>Starting with version 1.5, our service sends the photo and editing instructions to
+OpenAI and returns the result to your device. Earlier builds use fal.ai.
+The app asks for new permission before sharing photos with OpenAI. The permission
+applies to future cloud edits until you revoke it in Profile. You can continue to
+edit locally if you decline. Revoking permission stops future uploads. It cannot recall a request already sent.</p>
+<p>For legacy effects our service asks fal.ai to disable input and output logging and requests a five-minute lifetime for generated media. These settings do not guarantee deletion of all security records.</p>
+
+<p>OpenAI may keep request or response content in abuse monitoring logs for up to 30 days by default. Legal or safety needs may require longer retention. See <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI API data controls</a>.</p>
 
 <h2>5. AI assistant</h2>
-<p>The assistant understands a request written in plain words and opens the matching tool.
-Only the text you type is sent to our service, together with the language of your device —
-never your photos or face data. The request is used to answer it and is not stored
-afterwards. If you never open the assistant, nothing is sent.</p>
+<p>If you allow the assistant, Velvi sends your message and language to our service
+to find an editing tool or suggest a change. It may use Anthropic or an OpenAI
+model through fal.ai. If a request fails, both providers may receive the text.
+This permission applies to future messages until you revoke it in Profile.
+The assistant does not receive your photo. Applying a suggested cloud edit
+requires the separate photo permission described in section 4. Avoid including personal details in your instructions. See <a href="https://www.anthropic.com/legal/privacy">Anthropic’s privacy policy</a> and <a href="https://fal.ai/privacy">fal.ai’s privacy policy</a> for information on their handling of requests.</p>
 
 <h2>6. Camera</h2>
 <p>The in-app camera is used only when you open it, to take a photo you then edit. Nothing
@@ -93,9 +95,11 @@ is recorded or transmitted while the camera preview is on screen.</p>
 active, Velvi uses <a href="https://adapty.io/privacy">Adapty</a> (Adapty Tech
 Inc.). Adapty receives a random identifier generated for this installation (not your
 Apple ID and not the advertising identifier), your App Store purchase history for
-Velvi, and basic app events such as when the subscription screen is shown. It is not
+Velvi, subscription screen views and onboarding progress. This includes codes for
+your answers about subjects, editing goals, experience and intended use. We use
+these events to understand how people complete onboarding. This information is not
 linked to your name or email, not sold, and not used to track you across other apps or
-websites. Photos and face data are never sent to Adapty.</p>
+websites. Photos, face landmarks and assistant messages are never sent to Adapty. Adapty also processes technical information such as device type, operating system and app version. We disable IP address collection in the SDK. See <a href="https://adapty.io/privacy/">Adapty’s privacy policy</a>.</p>
 
 <h2>8. Children</h2>
 <p>Velvi is not directed at children under 13 and does not knowingly collect personal
@@ -105,6 +109,6 @@ data from them.</p>
 <p>If this policy changes, the date at the top of this page changes with it.</p>
 
 <h2>10. Contact</h2>
-<p>Questions: <a href="mailto:nastya.shchaveleva@internet.ru">nastya.shchaveleva@internet.ru</a></p>
+<p>For privacy questions or requests to access or delete information, contact <a href="mailto:nastya.shchaveleva@internet.ru">nastya.shchaveleva@internet.ru</a></p>
 <div class="nav"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a></div>
 <footer>© 2026 Anastassiya Shugaley</footer></div></body></html>
